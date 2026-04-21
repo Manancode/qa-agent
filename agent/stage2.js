@@ -4,6 +4,7 @@ import { getRecentSessions } from '../integrations/amplitudeClient.js'
 import { callClaude } from './claudeClient.js'
 import { sendBugAlert, sendPassAlert, getSlackUser } from '../integrations/slackClient.js'
 import { insertRun, logClaudeCall, updateRunStatus, getRunByFeatureId } from '../db/queries.js'
+import { parseFirstJson } from './jsonUtils.js'
 
 const SYSTEM_PROMPT = `You are a QA analyst reviewing user session data from production.
 
@@ -40,8 +41,7 @@ export async function runStage2({ featureId, githubUsername }) {
 
   const userMessage = `Requirements:\n${JSON.stringify(requirements, null, 2)}\n\nSession event sequences from the last hour:\n${JSON.stringify(sessions.slice(0, 20), null, 2)}`
   const raw = await callClaude(SYSTEM_PROMPT, userMessage)
-  const clean = raw.replace(/```json|```/g, '').trim()
-  const evaluation = JSON.parse(clean)
+  const evaluation = parseFirstJson(raw)
   await logClaudeCall(runId, 2, { requirements, sessionCount: sessions.length }, evaluation)
 
   const slackUserId = getSlackUser(githubUsername)

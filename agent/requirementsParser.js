@@ -1,4 +1,5 @@
 import { callClaude } from './claudeClient.js'
+import { parseFirstJson } from './jsonUtils.js'
 
 const SYSTEM_PROMPT = `You are a QA analyst. You read feature requirement documents written in natural language and extract structured requirements.
 
@@ -14,6 +15,5 @@ Each element has this shape:
 export async function requirementsParser(notionPageContent) {
   const userMessage = `Extract all testable requirements from this document:\n\n${notionPageContent}`
   const raw = await callClaude(SYSTEM_PROMPT, userMessage)
-  const clean = raw.replace(/```json|```/g, '').trim()
-  return JSON.parse(clean)
+  return parseFirstJson(raw)
 }

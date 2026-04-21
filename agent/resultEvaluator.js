@@ -1,4 +1,5 @@
 import { callClaude } from './claudeClient.js'
+import { parseFirstJson } from './jsonUtils.js'
 
 const SYSTEM_PROMPT = `You are a QA evaluator. You receive a test action plan and the results of executing it (page state and any errors at each step). You compare results against the original requirements.
 
@@ -34,6 +35,5 @@ export async function resultEvaluator(actionPlan, executionResults) {
   )}`
 
   const raw = await callClaude(SYSTEM_PROMPT, userMessage)
-  const clean = raw.replace(/```json|```/g, '').trim()
-  return JSON.parse(clean)
+  return parseFirstJson(raw)
 }
