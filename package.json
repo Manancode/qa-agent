@@ -1,0 +1,23 @@
+{
+  "name": "qa-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "seed": "node scripts/seed-demo.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.12",
+    "@anthropic-ai/sdk": "^0.20.0",
+    "@notionhq/client": "^2.2.14",
+    "playwright": "^1.43.0",
+    "pg": "^8.11.5",
+    "express": "^4.19.2",
+    "axios": "^1.6.8",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
