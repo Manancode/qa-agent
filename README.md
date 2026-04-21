@@ -260,6 +260,40 @@ npm run seed
 
 ---
 
+## 15-Minute Handover Checklist
+
+Use this to onboard the QA agent into a new team/project quickly.
+
+1. Fork or clone this repository into the target GitHub account.
+2. Create and fill `.env` from `.env.example`.
+3. Set up Postgres and run schema:
+   - `psql $DATABASE_URL -f db/schema.sql`
+4. Configure Slack app:
+   - webhook URL
+   - bot token
+   - signing secret
+   - interactivity URL: `https://<your-domain>/slack/interact`
+5. Configure Notion:
+   - create integration
+   - share requirements page with integration
+   - set `NOTION_PAGE_ID`
+6. Configure Amplitude keys for prod session verification.
+7. Configure GitHub token and repo envs (`GITHUB_OWNER`, `GITHUB_REPO`).
+8. Deploy backend service (Railway or equivalent persistent Node host).
+9. Set custom domain and verify health:
+   - `https://<your-domain>/health`
+10. Add GitHub Actions secrets and enable workflows.
+11. Update `config/team.config.json`:
+    - map GitHub usernames to Slack member IDs.
+12. Run validation tests in order:
+    - `npm test tests/db.test.js`
+    - `npm test tests/stage1.test.js`
+    - `npm test tests/stage2.test.js`
+
+After this checklist, teams can trigger Stage 1 from PR merges or manual API calls and use Slack Approve/Dismiss for controlled promotion to Stage 2 verification.
+
+---
+
 ## Environment Variables
 
 | Variable | Where to get it |
